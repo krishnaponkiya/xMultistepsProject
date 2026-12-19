@@ -138,7 +138,7 @@ function PersonalInfo({ formData, setFormData, onNext }) {
       </div>
 
       <button id="next-button" type="submit">
-        Next Step
+        Step 1
       </button>
     </form>
   );
@@ -236,7 +236,7 @@ function SelectPlan({
         </button>
 
         <button id="next-button" onClick={onNext}>
-          Next Step
+          Step 2
         </button>
       </div>
     </>
@@ -311,7 +311,7 @@ function AddOns({
         </button>
 
         <button id="next-button" onClick={onNext}>
-          Next Step
+          Step 3
         </button>
       </div>
     </>
