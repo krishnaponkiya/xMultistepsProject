@@ -36,37 +36,30 @@ const addonsList = [
 
 // SIDEBAR
 
-function Sidebar({ currentStep }) {
-  const steps = [
-    "YOUR INFO",
-    "SELECT PLAN",
-    "ADD-ONS",
-    "SUMMARY",
-  ];
+const steps = [
+  { number: 1, label: "YOUR INFO" },
+  { number: 2, label: "SELECT PLAN" },
+  { number: 3, label: "ADD-ONS" },
+  { number: 4, label: "SUMMARY" },
+];
 
+function Sidebar({ currentStep }) {
   return (
     <aside className="sidebar">
-      <div className="sidebar-steps">
-        {steps.map((step, index) => {
-          const number = index + 1;
+      {steps.map((step) => (
+        <div
+          className={`step-item ${currentStep === step.number ? "active" : ""
+            }`}
+          key={step.number}
+        >
+          <div className="step-number">{step.number}</div>
 
-          return (
-            <div className="sidebar-item" key={number}>
-              <div
-                className={`step-number ${currentStep === number ? "active" : ""
-                  }`}
-              >
-                {number}
-              </div>
-
-              <div className="step-label">
-                <span>{`Step ${number}`}</span>
-                <strong>{step}</strong>
-              </div>
-            </div>
-          );
-        })}
-      </div>
+          <div className="step-label">
+            <span>{`Step ${step.number}`}</span>
+            <strong>{step.label}</strong>
+          </div>
+        </div>
+      ))}
     </aside>
   );
 }
@@ -138,7 +131,7 @@ function PersonalInfo({ formData, setFormData, onNext }) {
       </div>
 
       <button id="next-button" type="submit">
-        Step 1
+        Next Step
       </button>
     </form>
   );
@@ -236,7 +229,7 @@ function SelectPlan({
         </button>
 
         <button id="next-button" onClick={onNext}>
-          Step 2
+          Next Step
         </button>
       </div>
     </>
@@ -311,7 +304,7 @@ function AddOns({
         </button>
 
         <button id="next-button" onClick={onNext}>
-          Step 3
+          Next Step
         </button>
       </div>
     </>
