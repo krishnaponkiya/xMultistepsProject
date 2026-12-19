@@ -2,27 +2,14 @@
 import React, { useState } from "react";
 import "./App.css";
 
+// PLAN DATA
 const plans = [
-  {
-    name: "Arcade",
-    monthly: 9,
-    yearly: 90,
-    icon: "🎮",
-  },
-  {
-    name: "Advance",
-    monthly: 12,
-    yearly: 120,
-    icon: "🎮",
-  },
-  {
-    name: "Pro",
-    monthly: 15,
-    yearly: 150,
-    icon: "🎯",
-  },
+  { name: "Arcade", monthly: 9, yearly: 90, icon: "🎮" },
+  { name: "Advance", monthly: 12, yearly: 120, icon: "🎮" },
+  { name: "Pro", monthly: 15, yearly: 150, icon: "🎯" },
 ];
 
+// ADD-ON DATA
 const addonsList = [
   {
     id: "online",
@@ -48,6 +35,7 @@ const addonsList = [
 ];
 
 // SIDEBAR
+
 function Sidebar({ currentStep }) {
   const steps = [
     "YOUR INFO",
@@ -63,17 +51,16 @@ function Sidebar({ currentStep }) {
           const number = index + 1;
 
           return (
-            <div className="sidebar-item" key={step}>
+            <div className="sidebar-item" key={number}>
               <div
-                className={`step-number ${
-                  currentStep === number ? "active" : ""
-                }`}
+                className={`step-number ${currentStep === number ? "active" : ""
+                  }`}
               >
                 {number}
               </div>
 
               <div className="step-label">
-                <span>STEP {number}</span>
+                <span>{`Step ${number}`}</span>
                 <strong>{step}</strong>
               </div>
             </div>
@@ -84,98 +71,76 @@ function Sidebar({ currentStep }) {
   );
 }
 
+
 // STEP 1: PERSONAL INFORMATION
-function PersonalInfo({
-  formData,
-  updateField,
-  errors,
-  onNext,
-}) {
+function PersonalInfo({ formData, setFormData, onNext }) {
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
   return (
-    <>
-      <div className="form-heading">
-        <h1>Personal info</h1>
-        <p>
-          Please provide your name, email address, and phone
-          number.
-        </p>
+    <form
+      id="personal-info-form"
+      onSubmit={(e) => {
+        e.preventDefault();
+
+        if (e.currentTarget.reportValidity()) {
+          onNext();
+        }
+      }}
+    >
+      <h1>Personal info</h1>
+      <p>Please provide your name, email address, and phone number.</p>
+
+      <div className="form-group">
+        <label htmlFor="userName">Name</label>
+        <input
+          id="userName"
+          name="userName"
+          type="text"
+          placeholder="e.g. Stephen King"
+          value={formData.userName}
+          onChange={handleChange}
+          required
+        />
       </div>
 
-      <form
-        className="personal-form"
-        onSubmit={(e) => {
-          e.preventDefault();
-          onNext();
-        }}
-        noValidate
-      >
-        <div className="form-group">
-          <div className="label-row">
-            <label htmlFor="userName">Name</label>
-            {errors.userName && (
-              <span className="error">{errors.userName}</span>
-            )}
-          </div>
+      <div className="form-group">
+        <label htmlFor="email">Email Address</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          placeholder="e.g. stephenking@lorem.com"
+          value={formData.email}
+          onChange={handleChange}
+          required
+        />
+      </div>
 
-          <input
-            id="userName"
-            type="text"
-            name="userName"
-            placeholder="e.g. Stephen King"
-            value={formData.userName}
-            onChange={(e) =>
-              updateField("userName", e.target.value)
-            }
-          />
-        </div>
+      <div className="form-group">
+        <label htmlFor="phone">Phone Number</label>
+        <input
+          id="phone"
+          name="phone"
+          type="tel"
+          placeholder="e.g. +1 234 567 890"
+          value={formData.phone}
+          onChange={handleChange}
+          pattern="^\+?[0-9\s()-]{7,20}$"
+          required
+        />
+      </div>
 
-        <div className="form-group">
-          <div className="label-row">
-            <label htmlFor="email">Email Address</label>
-            {errors.email && (
-              <span className="error">{errors.email}</span>
-            )}
-          </div>
-
-          <input
-            id="email"
-            type="email"
-            name="email"
-            placeholder="e.g. stephenking@lorem.com"
-            value={formData.email}
-            onChange={(e) =>
-              updateField("email", e.target.value)
-            }
-          />
-        </div>
-
-        <div className="form-group">
-          <div className="label-row">
-            <label htmlFor="phone">Phone Number</label>
-            {errors.phone && (
-              <span className="error">{errors.phone}</span>
-            )}
-          </div>
-
-          <input
-            id="phone"
-            type="tel"
-            name="phone"
-            placeholder="e.g. +1 234 567 890"
-            value={formData.phone}
-            onChange={(e) =>
-              updateField("phone", e.target.value)
-            }
-          />
-        </div>
-
-        <div className="form-actions">
-          <button id="next-button" type="submit">
-            Step 1
-          </button>
-        </div>
-      </form>
-    </>
+      <button id="next-button" type="submit">
+        Next Step
+      </button>
+    </form>
   );
 }
 
@@ -187,11 +152,6 @@ function SelectPlan({
   onNext,
   onBack,
 }) {
-  const [yearly, setYearly] = [
-    formData.yearly,
-    (value) => updateField("yearly", value),
-  ];
-
   return (
     <>
       <div className="form-heading">
@@ -205,16 +165,16 @@ function SelectPlan({
         {plans.map((plan) => (
           <div
             key={plan.name}
-            className={`plan_card ${
-              formData.selectedPlan === plan.name
-                ? "selected"
-                : ""
-            }`}
+            className={`plan_card ${formData.selectedPlan === plan.name
+              ? "selected"
+              : ""
+              }`}
             onClick={() =>
               updateField("selectedPlan", plan.name)
             }
             role="button"
             tabIndex={0}
+            aria-pressed={formData.selectedPlan === plan.name}
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
@@ -227,11 +187,11 @@ function SelectPlan({
             <div className="plan-info">
               <h3>{plan.name}</h3>
               <p>
-                ${yearly ? plan.yearly : plan.monthly}/
-                {yearly ? "yr" : "mo"}
+                ${formData.yearly ? plan.yearly : plan.monthly}/
+                {formData.yearly ? "yr" : "mo"}
               </p>
 
-              {yearly && (
+              {formData.yearly && (
                 <small>2 months free</small>
               )}
             </div>
@@ -246,20 +206,26 @@ function SelectPlan({
       )}
 
       <div className="billing-toggle">
-        <span className={!yearly ? "billing-active" : ""}>
+        <span
+          className={!formData.yearly ? "billing-active" : ""}
+        >
           Monthly
         </span>
 
         <label className="switch">
           <input
             type="checkbox"
-            checked={yearly}
-            onChange={(e) => setYearly(e.target.checked)}
+            checked={formData.yearly}
+            onChange={(e) =>
+              updateField("yearly", e.target.checked)
+            }
           />
           <span className="slider"></span>
         </label>
 
-        <span className={yearly ? "billing-active" : ""}>
+        <span
+          className={formData.yearly ? "billing-active" : ""}
+        >
           Yearly
         </span>
       </div>
@@ -270,7 +236,7 @@ function SelectPlan({
         </button>
 
         <button id="next-button" onClick={onNext}>
-          Step 2
+          Next Step
         </button>
       </div>
     </>
@@ -314,9 +280,8 @@ function AddOns({
           return (
             <div
               key={addon.id}
-              className={`addon_card ${
-                selected ? "selected" : ""
-              }`}
+              className={`addon_card ${selected ? "selected" : ""
+                }`}
               onClick={() => toggleAddon(addon.id)}
             >
               <input
@@ -346,7 +311,7 @@ function AddOns({
         </button>
 
         <button id="next-button" onClick={onNext}>
-          Step 3
+          Next Step
         </button>
       </div>
     </>
@@ -358,15 +323,17 @@ function Summary({
   formData,
   onBack,
   onConfirm,
-  updateField,
+  onChangePlan,
 }) {
   const selectedPlan = plans.find(
     (plan) => plan.name === formData.selectedPlan
   );
 
-  const planPrice = formData.yearly
-    ? selectedPlan.yearly
-    : selectedPlan.monthly;
+  const planPrice = selectedPlan
+    ? formData.yearly
+      ? selectedPlan.yearly
+      : selectedPlan.monthly
+    : 0;
 
   const selectedAddons = addonsList.filter((addon) =>
     formData.addons.includes(addon.id)
@@ -401,7 +368,7 @@ function Summary({
 
             <button
               className="change-button"
-              onClick={() => updateField("currentStep", 2)}
+              onClick={onChangePlan}
             >
               Change
             </button>
@@ -475,7 +442,7 @@ function ThankYou() {
   );
 }
 
-// MAIN APPLICATION
+// MAIN APP
 function App() {
   const [currentStep, setCurrentStep] = useState(1);
 
@@ -502,6 +469,7 @@ function App() {
     }));
   };
 
+
   const validateStep = () => {
     const newErrors = {};
 
@@ -513,9 +481,7 @@ function App() {
       if (!formData.email.trim()) {
         newErrors.email = "Enter email";
       } else if (
-        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
-          formData.email.trim()
-        )
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())
       ) {
         newErrors.email = "Enter a valid email address";
       }
@@ -535,18 +501,19 @@ function App() {
   };
 
   const goNext = () => {
-    if (!validateStep()) return;
+    const isValid = validateStep();
+
+    if (!isValid) {
+      return;
+    }
 
     setCurrentStep((prev) => Math.min(prev + 1, 5));
   };
 
+
   const goBack = () => {
     setErrors({});
     setCurrentStep((prev) => Math.max(prev - 1, 1));
-  };
-
-  const updateSummaryStep = () => {
-    setCurrentStep(2);
   };
 
   return (
@@ -557,14 +524,13 @@ function App() {
         )}
 
         <main
-          className={`form-content ${
-            currentStep === 5 ? "thank-content" : ""
-          }`}
+          className={`form-content ${currentStep === 5 ? "thank-content" : ""
+            }`}
         >
           {currentStep === 1 && (
             <PersonalInfo
               formData={formData}
-              updateField={updateField}
+              setFormData={setFormData}
               errors={errors}
               onNext={goNext}
             />
@@ -594,11 +560,7 @@ function App() {
               formData={formData}
               onBack={goBack}
               onConfirm={() => setCurrentStep(5)}
-              updateField={(field) => {
-                if (field === "currentStep") {
-                  updateSummaryStep();
-                }
-              }}
+              onChangePlan={() => setCurrentStep(2)}
             />
           )}
 

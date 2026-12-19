@@ -51,6 +51,7 @@ input {
   background-color: #483eff;
 }
 
+
 .sidebar-steps {
   display: flex;
   flex-direction: column;
@@ -62,6 +63,20 @@ input {
   align-items: center;
   gap: 16px;
 }
+
+.step-label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.step-label span {
+  display: block;
+  color: #c6c5ff;
+  font-size: 11px;
+  text-transform: none;
+}
+
 
 .step-number {
   width: 34px;
@@ -524,7 +539,6 @@ input {
   .sidebar-steps {
     flex-direction: row;
     justify-content: center;
-    gap: 18px;
   }
 
   .sidebar-item {
@@ -532,12 +546,17 @@ input {
     gap: 5px;
   }
 
-  .step-label span {
-    font-size: 10px;
+  .step-label {
+    display: flex;
   }
 
   .step-label strong {
     display: none;
+  }
+
+  .step-label span {
+    display: block;
+    color: white;
   }
 
   .step-number {
